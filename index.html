@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Arithmetic Operations</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f4f4f9;
+    }
+    .result-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 { color: #333; }
+    .highlight { color: #007bff; font-weight: bold; font-size: 1.5rem; }
+  </style>
+</head>
+<body>
+
+<div class="result-card">
+  <h2>Calculation Result</h2>
+  <div id="display" class="highlight">Processing...</div>
+</div>
+
+<script>
+  let a = Number(prompt("Enter first number:"));
+  let b = Number(prompt("Enter second number:"));
+  let op = prompt("Enter operator (+, -, *, /, %):");
+  let result;
+
+  switch (op) {
+    case "+": result = a + b; break;
+    case "-": result = a - b; break;
+    case "*": result = a * b; break;
+    case "/": result = b !== 0 ? a / b : "Error: Div by 0"; break;
+    case "%": result = a % b; break;
+    default: result = "Invalid operator";
+  }
+
+  // Instead of document.write, we target the ID "display"
+  document.getElementById("display").innerText = `${a} ${op} ${b} = ${result}`;
+</script>
+
+</body>
+</html>
